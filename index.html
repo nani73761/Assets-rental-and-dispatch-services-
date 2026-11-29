@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f4ef" />
+    <title>Fieldwork | Equipment operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Fieldwork home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23.5h22M8 23.5V12l8-5 8 5v11.5M12 23.5v-7h8v7M4 27h24" /></svg></span>
+          <span class="brand-name">fieldwork<span>.</span><small>FLEET OPERATIONS</small></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="overview"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/></svg></span>Overview</button>
+          <button class="nav-link" data-page="equipment"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 16h18l-2-6h-5l-2-4H8l-3 6H3zM6 16v2m12-2v2M8 18h.01M17 18h.01"/><path d="M10 6 8 12"/></svg></span>Equipment<span class="nav-count" id="equipment-count">0</span></button>
+          <button class="nav-link" data-page="rentals"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10v3h3v15H4V6h3zM8 3v5h8V3M8 13h8m-8 4h5"/></svg></span>Rentals</button>
+          <button class="nav-link" data-page="dispatch"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M6 9h5m-5 3h3"/></svg></span>Dispatch<span class="nav-count alert-count" id="dispatch-count">0</span></button>
+          <button class="nav-link" data-page="maintenance"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6.5 6.5L3 17l4 4 4.5-4.5A5 5 0 0 0 18 10l-3 3-4-4z"/></svg></span>Maintenance</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-card"><div class="support-icon"><svg viewBox="0 0 24 24"><path d="M12 18h.01M9.1 9a3 3 0 1 1 5.2 2c-1.3 1.1-2.3 1.5-2.3 3"/><circle cx="12" cy="12" r="9"/></svg></div><div><strong>Need a hand?</strong><span>Talk to fleet support</span></div><button class="icon-button support-action" title="Contact support" aria-label="Contact support" data-toast="Support team notified"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          <div class="profile"><div class="avatar">JM</div><div class="profile-copy"><strong>Jordan Miller</strong><span>Fleet manager</span></div><button class="icon-button profile-menu" title="Profile options" aria-label="Profile options" data-toast="Signed in as Jordan Miller"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <div class="breadcrumbs"><span>Operations</span><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="global-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="global-search" type="search" placeholder="Search equipment, rentals..." aria-label="Search equipment and rentals" /><kbd>/</kbd></label>
+            <button class="icon-button notification-button" id="notifications" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg><i></i></button>
+            <div class="date-chip"><span class="live-dot"></span><span id="current-date"></span></div>
+          </div>
+        </header>
+
+        <div class="page-content" id="page-content"></div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header"><div><span class="eyebrow" id="modal-eyebrow">NEW REQUEST</span><h2 id="modal-title">Create a rental</h2></div><button class="icon-button modal-close" id="modal-close" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <form id="modal-form"><div id="modal-fields"></div><div class="modal-footer"><button type="button" class="button button-quiet" id="modal-cancel">Cancel</button><button type="submit" class="button button-primary" id="modal-submit">Create rental <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></form>
+      </section>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
